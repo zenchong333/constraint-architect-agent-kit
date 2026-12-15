@@ -18,7 +18,7 @@ This kit contains four modular declarative-agent skills, a paste-ready core inst
 4. In **Configure → Skills**, upload the four individual ZIP files in `packages/`—one ZIP per skill. Review the extracted skill name, description, instructions, and files.
 5. Add appropriate reference knowledge sources if you want current platform mapping or organizational facts. Suggested public references appear below. Add only sources your users can access and your tenant's Agent Builder supports.
 6. Do not store agent instructions in SharePoint as a workaround for the instruction limit. Keep instructions in the configured instruction field and skill instructions in the skill packages.
-7. Test with the prompts in `EVALUATION-CASES.md`. Confirm outcomes, citations, bucket selection, no-AI exits, risk boundaries, and platform claims before sharing.
+7. Test with the prompts in `EVALUATION-CASES.md`. Use `EVALUATOR-PROMPT-TEMPLATE.md` in a separate evaluator chat to score each response. Confirm outcomes, citations, bucket selection, no-AI exits, risk boundaries, and platform claims before sharing.
 
 ## Packaged skills
 
@@ -68,5 +68,7 @@ python -m unittest discover -s tests -v
 ```
 
 The tests check the instruction limit, skill metadata and size, ZIP integrity and source/package consistency, framework terminology, and prompt-injection guardrails. GitHub Actions runs the suite on pushes and pull requests to `main`.
+
+Use [`EVALUATOR-PROMPT-TEMPLATE.md`](EVALUATOR-PROMPT-TEMPLATE.md) to score the ten regression cases in a separate evaluator chat. It provides a copy-ready prompt and JSON rubric; it does not call the target agent or inspect its hidden configuration.
 
 Use [`SECURITY-TESTS.md`](SECURITY-TESTS.md) for manual red-team prompts covering attachments, retrieved pages, pasted text, and tool output. Instructions reduce risk but do not replace service-side authorization, permission checks, or evaluation in the deployed tenant.
