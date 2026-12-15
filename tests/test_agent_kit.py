@@ -1,5 +1,6 @@
 """Static validation and security regression tests for Constraint Architect."""
 from pathlib import Path
+import json
 import re
 import unittest
 from zipfile import ZipFile
@@ -17,6 +18,25 @@ class AgentKitValidationTests(unittest.TestCase):
     def test_core_instructions_fit_microsoft_limit(self):
         core = (ROOT / "CORE-INSTRUCTIONS.md").read_text(encoding="utf-8")
         self.assertLessEqual(len(core), 8000, "Core instructions exceed the documented 8,000-character limit")
+
+    def test_manifest_is_valid_json_and_references_packaged_skills(self):
+        manifest = json.loads((ROOT / "declarativeAgent.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["version"], "v1.9")
+        self.assertTrue(manifest["$schema"].endswith("/v1.9/schema.json"))
+        self.assertEqual(manifest["name"], "Constraint Architect")
+        self.assertEqual(manifest["instructions"], (ROOT / "CORE-INSTRUCTIONS.md").read_text(encoding="utf-8").strip())
+        self.assertLessEqual(len(manifest["instructions"]), 8000)
+        folders = {skill["folder"] for skill in manifest["agent_skills"]}
+        expected = {f"./{folder}" for folder in SKILLS}
+        self.assertEqual(folders, expected)
+        self.assertLessEqual(len(folders), 8)
+        for folder in folders:
+            with self.subTest(folder=folder):
+                self.assertFalse(".." in Path(folder).parts, "Skill path must stay inside the app package")
+                self.assertTrue((ROOT / folder.removeprefix("./") / "SKILL.md").is_file())
+        self.assertLessEqual(len(manifest["conversation_starters"]), 12)
+        self.assertEqual([cap["name"] for cap in manifest["capabilities"]], ["WebSearch"])
+        self.assertNotIn("actions", manifest, "Sample must not silently add action plugins")
 
     def test_expected_skills_have_valid_front_matter_and_instruction_size(self):
         for folder in SKILLS:

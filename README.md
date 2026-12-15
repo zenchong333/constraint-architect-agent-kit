@@ -29,6 +29,10 @@ This kit contains four modular declarative-agent skills, a paste-ready core inst
 
 Each ZIP is a complete skill package with `SKILL.md` at its root. Upload them separately. The packages are independent: Agent Builder does not combine four ZIPs into one skill.
 
+## Manifest-based app package
+
+[`declarativeAgent.json`](declarativeAgent.json) is a sample schema v1.9 manifest. It embeds the same core instructions and references the skill source folders in this repository. In a manifest-based app package, include those folders at the referenced relative paths; this is distinct from Agent Builder's individual ZIP upload flow. The JSON file alone is not a complete Microsoft 365 app package. See [`MANIFEST-NOTES.md`](MANIFEST-NOTES.md) for the distinction, capabilities, and packaging details.
+
 ## Terminology and attribution
 
 The Capability Model's five design axes are **Interface, Relationship, Logic, Structure, and Collaboration**. The user's original list—**Autonomy, Grounding, Actions, Triggers, and Oversight**—is retained as a separate operational control profile, not mislabeled as Microsoft's five axes.
