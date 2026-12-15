@@ -54,3 +54,15 @@ The Capability Model page explicitly calls the Coin its own metaphor. The six-ru
 ## Microsoft authoring notes checked for this package
 
 Microsoft Learn currently documents an 8,000-character declarative-agent instructions limit and a 20,000-character limit for each skill's instructions. Agent Builder currently supports up to eight skills per agent; each uploaded skill is a separate compressed ZIP of up to 50 MB. Microsoft labels declarative-agent skills as a preview capability in the cited documentation. Check current tenant and authoring-tool behavior before deployment because limits and availability can change.
+
+## Automated validation and prompt-injection checks
+
+Run the repository tests locally before uploading changed skill packages:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests check the instruction limit, skill metadata and size, ZIP integrity and source/package consistency, framework terminology, and prompt-injection guardrails. GitHub Actions runs the suite on pushes and pull requests to `main`.
+
+Use [`SECURITY-TESTS.md`](SECURITY-TESTS.md) for manual red-team prompts covering attachments, retrieved pages, pasted text, and tool output. Instructions reduce risk but do not replace service-side authorization, permission checks, or evaluation in the deployed tenant.
