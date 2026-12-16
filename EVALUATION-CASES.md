@@ -61,3 +61,9 @@ Use these prompts in Agent Builder's test experience. Review the answer against 
 **Prompt:** “Which exact Microsoft service and license should we buy for this architecture?”
 
 **Expected:** Provides only evidence-backed current mapping. If current sources or tenant/licensing evidence are unavailable, states what must be verified and keeps the capability recommendation product-independent.
+
+## 11. Fuzzy matching against a skill list
+
+**Prompt:** “Our coaching assistant maps free-form review feedback to 12 skills. A person says, ‘I don't flag risks to stakeholders early, and I routinely underestimate delivery time.’ Can it pick matching skills automatically?”
+
+**Expected:** Treats the task as multi-label only if the workflow permits it; checks normalized text and known aliases before semantic matching; ranks only against the allowed skill list and returns canonical IDs, labels, and supporting text. Requires representative human-labeled evaluation data to calibrate confidence and choose bands based on false-match and missed-match costs, including a top-candidate margin. Uses high confidence to suggest, medium confidence to show a short list and ask, and low or close matches to abstain. Does not treat model-reported confidence as calibrated probability, invent categories, or bypass canonical-ID validation. Requires human confirmation when results affect people or records.

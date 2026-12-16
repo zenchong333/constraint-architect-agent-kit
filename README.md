@@ -23,8 +23,8 @@ This kit contains four modular declarative-agent skills, a paste-ready core inst
 ## Packaged skills
 
 - `constraint-architect-outcome-bucket.zip`: finds beneficiary, system constraint, measurable outcome, and primary bucket.
-- `constraint-architect-ai-checkpoint.zip`: tests AI fit and separates deterministic, retrieval, generative, agent, and human work.
-- `constraint-architect-behavior-brief.zip`: defines the Coin, official five design axes, delegation level, and optional operational control profile.
+- `constraint-architect-ai-checkpoint.zip`: tests AI fit, separates deterministic and probabilistic work, and defines bounded fuzzy matching with calibrated thresholds and abstention for controlled lists.
+- `constraint-architect-behavior-brief.zip`: defines the Coin, official five design axes, delegation level, and optional operational controls including confidence routing when relevant.
 - `constraint-architect-capability-platform.zip`: selects the lowest sufficient rung and maps to products only at the end.
 
 Each ZIP is a complete skill package with `SKILL.md` at its root. Upload them separately. The packages are independent: Agent Builder does not combine four ZIPs into one skill.
@@ -69,6 +69,6 @@ python -m unittest discover -s tests -v
 
 The tests check the instruction limit, skill metadata and size, ZIP integrity and source/package consistency, framework terminology, and prompt-injection guardrails. GitHub Actions runs the suite on pushes and pull requests to `main`.
 
-Use [`EVALUATOR-PROMPT-TEMPLATE.md`](EVALUATOR-PROMPT-TEMPLATE.md) to score the ten regression cases in a separate evaluator chat. It provides a copy-ready prompt and JSON rubric; it does not call the target agent or inspect its hidden configuration.
+Use [`EVALUATOR-PROMPT-TEMPLATE.md`](EVALUATOR-PROMPT-TEMPLATE.md) to score the eleven regression cases in a separate evaluator chat. Case 11 tests controlled-list fuzzy matching, calibration, threshold routing, and abstention. The template provides a copy-ready prompt and JSON rubric; it does not call the target agent or inspect its hidden configuration.
 
 Use [`SECURITY-TESTS.md`](SECURITY-TESTS.md) for manual red-team prompts covering attachments, retrieved pages, pasted text, and tool output. Instructions reduce risk but do not replace service-side authorization, permission checks, or evaluation in the deployed tenant.

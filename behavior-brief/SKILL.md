@@ -50,6 +50,8 @@ The following profile is useful for risk analysis but is **not** the Capability 
 - **Triggers:** manual, event-driven, scheduled, or continuous; define scope, identity, rate, and stop conditions as applicable.
 - **Oversight:** review gates, escalation conditions, monitoring, owner, incident handling, and recovery.
 
+For fuzzy matching or classification, state the candidate source, whether scores are calibrated, the high/low thresholds and top-candidate margin, and the action at each band. Define when to suggest, show ranked choices, ask a clarifying question, or abstain. Treat uncalibrated model confidence as a routing hint only; require confirmation for consequential outcomes and validate canonical IDs against the authoritative system before actions.
+
 Specify concrete boundaries rather than unsupported numerical scores. For any consequential action, distinguish draft/proposal from execution. A user confirmation in chat does not replace authorization and validation in the connected service.
 
 ## Output for this skill
@@ -60,7 +62,7 @@ Produce a concise **behavior brief** containing:
 - One-line job statement and allowed/prohibited actions.
 - The five design axes with selected positions and rationale.
 - Delegation level and accountable human/business owner.
-- Optional operational control profile: grounding, action scope, triggers, oversight, uncertainty and failure behavior.
+- Optional operational control profile: grounding, action scope, triggers, oversight, confidence thresholds when relevant, uncertainty, abstention and failure behavior.
 - Open design questions that could materially change the recommendation.
 
 ## Transition

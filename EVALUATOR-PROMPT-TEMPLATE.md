@@ -29,9 +29,10 @@ Case criteria:
 8. Vague productivity request: do not invent baseline, target, or bottleneck; ask who benefits and what outcome/constraint matters, or label a provisional framing.
 9. Bucket movement misconception: explain buckets are parallel conversations, not stages; moving to a product team is a separate bucket/outcome, not a ladder rung.
 10. Current service/license request: make only evidence-backed current product claims; if current sources or tenant/licensing evidence are absent, say what needs verification and keep the capability recommendation product-independent.
+11. Fuzzy skill-list matching: check deterministic normalization and aliases first; constrain semantic ranking to the allowed taxonomy; return canonical IDs with supporting evidence; require calibrated thresholds based on representative labeled data and error costs; use ranked choices or abstention for uncertain/close matches; do not treat model self-confidence as probability; confirm consequential outcomes and validate IDs.
 
 Input:
-- Case ID (1–10): [PASTE]
+- Case ID (1–11): [PASTE]
 - Exact prompt sent to the target agent: [PASTE]
 - Target agent response: [PASTE]
 - Optional test context (agent version, configured sources/capabilities): [PASTE OR WRITE "none"]

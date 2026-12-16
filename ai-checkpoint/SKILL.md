@@ -28,6 +28,17 @@ Determine whether AI adds value to the stated outcome. Distinguish an AI model f
 6. **Make the decision explicit.** Choose one: **AI not needed for this workflow**, **AI may assist within a deterministic workflow**, or **an AI capability/agent is justified**. Explain which evidence supports the choice and what remains uncertain.
 7. **Transition.** If AI is not needed, stop the capability ladder. If AI is warranted, pass the mechanism boundary and remaining uncertainty to the behavior-brief skill.
 
+## Controlled-list fuzzy matching
+
+When natural-language text must map to a fixed taxonomy, use bounded matching rather than exact-string-only matching or unrestricted category generation:
+
+1. Normalize text and check known aliases deterministically first. Use semantic matching only for variation that rules and aliases do not cover.
+2. Rank only against the current allowlisted candidates and their definitions/examples. Return canonical IDs and labels with short supporting text spans; never invent a category.
+3. Decide whether the task is single-label or multi-label. Preserve unmatched evidence, allow an explicit `none` result, and abstain when the text does not support a candidate.
+4. Do not treat model-reported confidence or raw similarity as a probability. Calibrate scores on representative, human-labeled examples, and choose thresholds using false-match and missed-match costs. Track the top-candidate margin as well as the top score.
+5. Define three actions: above a validated high threshold, suggest the candidate and require confirmation when the result affects people or records; between high and low thresholds, show a short ranked choice set and ask; below the low threshold or when candidates are too close, abstain and clarify.
+6. If calibration data does not exist, label any numeric bands as provisional routing heuristics—not probabilities—and keep a human confirmation gate. Validate every returned canonical ID against the authoritative list server-side before downstream actions.
+
 ## Decision checks
 
 Ask or infer from evidence:
